@@ -1,137 +1,580 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Zachary Yiu</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-		<link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png">
-		<link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png">
-		<link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-icon-72x72.png">
-		<link rel="apple-touch-icon" sizes="76x76" href="favicon/apple-icon-76x76.png">
-		<link rel="apple-touch-icon" sizes="114x114" href="favicon/apple-icon-114x114.png">
-		<link rel="apple-touch-icon" sizes="120x120" href="favicon/apple-icon-120x120.png">
-		<link rel="apple-touch-icon" sizes="144x144" href="favicon/apple-icon-144x144.png">
-		<link rel="apple-touch-icon" sizes="152x152" href="favicon/apple-icon-152x152.png">
-		<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-icon-180x180.png">
-		<link rel="icon" type="image/png" sizes="192x192"  href="favicon/android-icon-192x192.png">
-		<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-		<link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
-		<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-		<link rel="manifest" href="favicon/manifest.json">
-		<meta name="msapplication-TileColor" content="#ffffff">
-		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-		<meta name="theme-color" content="#ffffff">
-	</head>
-	<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Zachary Yiu</title>
+  <style>
+    * { box-sizing: border-box; }
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      color: #f6f3f1;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<span class="logo"><img src="images/logo.svg" alt="" /></span>
-						<h1>Zachary Yiu</h1>
-						<p>Software Developer </p>
-					</header>
+    body {
+      min-height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul>
-							<li><a href="#intro" class="active">About</a></li>
-							<li><a href="#first">Projects</a></li>
-						</ul>
-					</nav>
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
 
-				<!-- Main -->
-					<div id="main">
+    h1 {
+      position: absolute;
+      z-index: 3;
+      top: max(18px, env(safe-area-inset-top));
+      left: max(20px, env(safe-area-inset-left));
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      width: max-content;
+    }
 
-						<!-- Introduction -->
-							<section id="intro" class="main">
-								<div class="spotlight">
-									<div class="content">
-										<header class="major">
-											<h2>About</h2>
-										</header>
-										<p>Hello. I'm Zach, a <b>Software Developer</b> and <b>Student</b> studying <b>Computer Science</b> at the University of California, Berkeley. My current areas of interest and experience are in <b>Mobile</b> and <b>Web Development</b>, as well as <b>UI/UX Design</b>. </p>
-										<ul class="icons">
-											<li><a href="https://www.facebook.com/zacharyyiu" class="icon fa-facebook alt"><span class="label">Facebook</span></a></li>
-											<li><a href="https://twitter.com/zacharyyiu" class="icon fa-twitter alt"><span class="label">Twitter</span></a></li>
-											<li><a href="https://www.linkedin.com/in/zacharyyiu" class="icon fa-linkedin alt"><span class="label">LinkedIn</span></a></li>
-											<li><a href="https://github.com/zyiu" class="icon fa-github alt"><span class="label">GitHub</span></a></li>
-											<li><a href="resources/resume.pdf" class="button"> <span class="icon fa-download"></span> &nbsp; Resume</a></li>
-										</ul>
-									</div>
-									<span class="image"><img src="images/prof.png" alt="" /></span>
-								</div>
+    h1::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      width: 120%;
+      height: 180%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 78, 18, 0.16) 0%,
+        rgba(255, 36, 8, 0.05) 48%,
+        transparent 74%
+      );
+      pointer-events: none;
+    }
 
-							</section>
+    h1 span {
+      display: inline-block;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.028em #ff7428;
+      filter:
+        drop-shadow(0 0 1px #ffb070)
+        drop-shadow(0 0 4px rgba(255, 90, 20, 0.95))
+        drop-shadow(0 0 12px rgba(255, 32, 16, 0.72));
+    }
 
-						<!-- First Section -->
-							<section id="first" class="main special">
-								<header class="major">
-									<h2>Projects</h2>
-								</header>
-								<ul class="features">
-									<li>
-										<span class="icon major style1 fa-line-chart"></span>
-										<h3>Broker</h3>
-										<p> Developed web project in <b>HTML5</b>, <b>CSS3</b>, and <b>Javascript</b> with a team of 4 at the CalHacks 4.0 Hackathon at UC Berkeley. Crawls multiple news sources and extracts positive and negative data from stock articles to analyze market with a custom point system and graphs. <b>(<a href="https://devpost.com/software/broker">Link</a>)</b></p>
-									</li>
-									<li>
-										<span class="icon major style3 fa-i-cursor"></span>
-										<!-- <span class="icon major style3 fa-copy"></span> -->
-										<h3>Text Editor</h3>
-										<p>Developed text editor in <b>Java</b> with cursor, word wrapping, newline, backspace, open and save, arrow key navigation, mouse input, window and text resizing, vertical scrolling, undo and redo, and text selection.</p>
-									</li>
-									<li>
-										<span class="icon major style5 fa-android"></span>
-										<!-- <span class="icon major style5 fa-diamond"></span> -->
-										<h3>Picoyune Android App</h3>
-										<p>Developed prototype Android application in <b>Java</b> as primary interface to control mercury sensor remotely and provide live onscreen updates via Bluetooth.</p>
-									</li>
-									<li>
-										<span class="icon major style1 fa-tint"></span>
-										<h3>Washing Machine Concept Design</h3>
-										<p> Conceptualized and designed modular washing machine using the <b>Human-Centered Design</b> process. Conducted user research and created presentation with visual mockups using Adobe <b>Illustrator</b> and <b>InDesign</b>. <b>(<a href="https://www.behance.net/gallery/61478167/Washer-Dryer-Concept">Link</a>)</b></p>
-									</li>
-									<li>
-										<span class="icon major style3 fa-map"></span>
-										<h3>BearMaps</h3>
-										<p> Used QuadTree data structure to create a <b>Java</b> based maps application for rendering, rastering, and routing (Implementing A* algorithm for routing optimization) within the Berkeley area. </p>
-									</li>
-									<li>
-										<span class="icon major style5 fa-cart-plus"></span>
-										<h3>Digital Fridge</h3>
-										<p> Developed iOS application in <b>Swift</b> that enables a user to keep track of expiring items in their refrigerator in a detailed list view. Uses Firebase to sync data and images between user accounts. <b>(<a href="https://github.com/zyiu/fridge">Link</a>)</b></p>
-									</li>
-								</ul>
-								<!-- <footer class="major">
-									<ul class="actions">
-										<li><a href="generic.html" class="button">Learn More</a></li>
-									</ul>
-								</footer> -->
-							</section>
-					</div>
+    .cube {
+      --s: 72px;
+      position: fixed;
+      z-index: 4;
+      width: var(--s);
+      height: var(--s);
+      color: #f4f6f8;
+      perspective: 800px;
+      text-decoration: none;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Zachary Yiu. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
+    .cube.dragging {
+      cursor: grabbing;
+    }
 
-			</div>
+    .cube-li { color: #4da6ff; }
+    .cube-gh { color: #f7f8fa; }
+    .cube-x {
+      color: #b9c7d6;
+    }
+    .cube-x .face {
+      border-color: #c5d2e0;
+      box-shadow:
+        inset 0 0 8px rgba(186, 204, 220, 0.28),
+        0 0 5px rgba(176, 196, 214, 0.3);
+    }
+    .cube-x .face svg {
+      color: #fff;
+      filter: drop-shadow(0 0 2px rgba(210, 222, 232, 0.55));
+    }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
+    .cube-spin {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
 
-	</body>
+    .face {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--s);
+      height: var(--s);
+      display: grid;
+      place-items: center;
+      background: #000;
+      border: 1px solid currentColor;
+      box-shadow:
+        inset 0 0 10px color-mix(in srgb, currentColor 40%, transparent),
+        0 0 6px color-mix(in srgb, currentColor 35%, transparent);
+    }
+
+    .face svg {
+      width: 46%;
+      height: 46%;
+      filter: drop-shadow(0 0 3px currentColor);
+    }
+
+    .front  { transform: translateZ(calc(var(--s) / 2)); }
+    .back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+    .right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+    .left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+    .top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+    .bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+    .cube,
+    .cube:hover,
+    .cube:focus,
+    .cube:focus-visible {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="field"></canvas>
+  <h1><span>ZY</span></h1>
+  <a class="cube cube-li" href="https://www.linkedin.com/in/zacharyyiu" target="_blank" rel="noopener" aria-label="LinkedIn" data-x="1.2" data-y="0.38" data-z="2.35" data-phase="0.4">
+    <span class="cube-spin">
+      <span class="face front" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.05c.53-1 1.84-2.1 3.79-2.1 4.05 0 4.8 2.67 4.8 6.14V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.06V24h-4V8.5z"/></svg></span>
+      <span class="face back"></span>
+      <span class="face right"></span>
+      <span class="face left"></span>
+      <span class="face top"></span>
+      <span class="face bottom"></span>
+    </span>
+  </a>
+  <a class="cube cube-gh" href="https://github.com/zyiu" target="_blank" rel="noopener" aria-label="GitHub" data-x="-1.25" data-y="0.5" data-z="2.15" data-phase="2.1">
+    <span class="cube-spin">
+      <span class="face front" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 4.77c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span>
+      <span class="face back"></span>
+      <span class="face right"></span>
+      <span class="face left"></span>
+      <span class="face top"></span>
+      <span class="face bottom"></span>
+    </span>
+  </a>
+  <a class="cube cube-x" href="https://x.com/zacharyyiu" target="_blank" rel="noopener" aria-label="X" data-x="0.05" data-y="-0.12" data-z="2.65" data-phase="1.15">
+    <span class="cube-spin">
+      <span class="face front" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+      <span class="face back"></span>
+      <span class="face right"></span>
+      <span class="face left"></span>
+      <span class="face top"></span>
+      <span class="face bottom"></span>
+    </span>
+  </a>
+  <script>
+    const canvas = document.getElementById("field");
+    const ctx = canvas.getContext("2d");
+    const cubes = [...document.querySelectorAll(".cube")].map((el) => {
+      const icon = el.querySelector(".front svg");
+      for (const face of el.querySelectorAll(".face.left, .face.right, .face.back")) {
+        face.appendChild(icon.cloneNode(true));
+      }
+      return {
+        el,
+        spin: el.querySelector(".cube-spin"),
+        x: Number(el.dataset.x),
+        y: Number(el.dataset.y),
+        z: Number(el.dataset.z),
+        phase: Number(el.dataset.phase),
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+        basePx: 0,
+        basePy: 0,
+        blockClick: false,
+      };
+    });
+    let drag = null;
+
+    for (const cube of cubes) {
+      cube.el.draggable = false;
+      cube.el.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        drag = {
+          cube,
+          pointerId: event.pointerId,
+          originX: event.clientX,
+          originY: event.clientY,
+          px: event.clientX,
+          py: event.clientY,
+          lastX: event.clientX,
+          lastY: event.clientY,
+          lastT: performance.now(),
+          moved: 0,
+          vx: 0,
+          vy: 0,
+        };
+        cube.el.classList.add("dragging");
+        cube.el.setPointerCapture(event.pointerId);
+      });
+      cube.el.addEventListener("click", (event) => {
+        if (!cube.blockClick) return;
+        event.preventDefault();
+        cube.blockClick = false;
+      });
+      cube.el.addEventListener("dragstart", (event) => event.preventDefault());
+    }
+
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const cube = drag.cube;
+      cube.el.classList.remove("dragging");
+      if (drag.moved > 8) {
+        const age = performance.now() - drag.lastT;
+        let vx = age > 90 ? 0 : drag.vx;
+        let vy = age > 90 ? 0 : drag.vy;
+        const speed = Math.hypot(vx, vy);
+        if (speed > 2400) {
+          vx *= 2400 / speed;
+          vy *= 2400 / speed;
+        }
+        cube.vx = vx;
+        cube.vy = vy;
+        cube.ox = drag.px - cube.basePx;
+        cube.oy = drag.py - cube.basePy;
+        cube.blockClick = true;
+        setTimeout(() => { cube.blockClick = false; }, 0);
+      }
+      if (cube.el.hasPointerCapture(event.pointerId)) cube.el.releasePointerCapture(event.pointerId);
+      drag = null;
+    }
+
+    window.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      event.preventDefault();
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - drag.lastT) / 1000);
+      const ivx = (event.clientX - drag.lastX) / dt;
+      const ivy = (event.clientY - drag.lastY) / dt;
+      drag.vx = drag.vx * 0.35 + ivx * 0.65;
+      drag.vy = drag.vy * 0.35 + ivy * 0.65;
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.lastT = now;
+      drag.px = event.clientX;
+      drag.py = event.clientY;
+      drag.moved = Math.hypot(event.clientX - drag.originX, event.clientY - drag.originY);
+    });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const zNear = 0.72;
+    const zFar = 8.4;
+    const xLines = 18;
+    const zLines = 16;
+    const span = zFar - zNear;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let last = performance.now();
+    let elapsed = 0;
+    let pendingPixels = 0;
+    let boost = 0;
+
+    function scrollPixels(deltaY, deltaMode) {
+      if (deltaMode === 1) return deltaY * 16;
+      if (deltaMode === 2) return deltaY * (height || window.innerHeight);
+      return deltaY;
+    }
+
+    function drive(pixels) {
+      pendingPixels += pixels;
+    }
+
+    window.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      drive(scrollPixels(event.deltaY, event.deltaMode));
+    }, { passive: false });
+
+    let touchY = null;
+    window.addEventListener("touchstart", (event) => {
+      if (event.target.closest(".cube")) {
+        touchY = null;
+        return;
+      }
+      touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    }, { passive: true });
+    window.addEventListener("touchmove", (event) => {
+      if (drag || touchY == null || event.touches.length !== 1) return;
+      event.preventDefault();
+      const y = event.touches[0].clientY;
+      drive(touchY - y);
+      touchY = y;
+    }, { passive: false });
+    window.addEventListener("touchend", () => { touchY = null; });
+    window.addEventListener("touchcancel", () => { touchY = null; });
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project(x, y, z) {
+      const s = 1.05 / z;
+      return [
+        width * 0.5 + x * s * width * 0.46,
+        height * 0.44 + y * s * height * 0.52,
+      ];
+    }
+
+    function wrap(v, range) {
+      let x = v % range;
+      if (x < 0) x += range;
+      return x;
+    }
+
+    function glow(x1, y1, x2, y2, nearness, hue) {
+      const hot = 0.35 + nearness * 0.65;
+      const neon = hue === "red" ? "255, 24, 48" : "255, 102, 0";
+      const core = hue === "red" ? "255, 196, 196" : "255, 214, 150";
+      ctx.lineCap = "butt";
+      ctx.lineJoin = "miter";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.shadowColor = `rgba(${neon}, 1)`;
+      ctx.shadowBlur = 22;
+      ctx.strokeStyle = `rgba(${neon}, ${0.85 * hot})`;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      ctx.shadowBlur = 8;
+      ctx.strokeStyle = `rgba(${core}, ${hot})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    function drawPlane(y, scroll, hue) {
+      const cells = [];
+      for (let i = 0; i < zLines; i++) {
+        const z1 = zNear + wrap(i * (span / zLines) - scroll, span);
+        const z0 = zNear + wrap(z1 + span / zLines - zNear, span);
+        const far = Math.max(z0, z1);
+        const near = Math.min(z0, z1);
+        if (far - near > span * 0.5) continue;
+        cells.push([near, far]);
+      }
+      for (let c = 0; c <= xLines; c++) {
+        const x = ((c / xLines) * 2 - 1) * 4.2;
+        const a = project(x, y, zFar);
+        const b = project(x, y, zNear);
+        glow(a[0], a[1], b[0], b[1], 0.9, hue);
+      }
+
+      for (const [near] of cells) {
+        const a = project(-4.2, y, near);
+        const b = project(4.2, y, near);
+        const nearness = 1 - (near - zNear) / span;
+        glow(a[0], a[1], b[0], b[1], nearness, hue);
+      }
+    }
+
+    function drawWalls(scroll) {
+      for (let i = 0; i < zLines; i++) {
+        const z = zNear + wrap(i * (span / zLines) - scroll, span);
+        const nearness = 1 - (z - zNear) / span;
+        for (const x of [-4.2, 4.2]) {
+          const a = project(x, 1.15, z);
+          const b = project(x, -0.78, z);
+          glow(a[0], a[1], b[0], b[1], nearness * 0.8, x < 0 ? "red" : "orange");
+        }
+      }
+    }
+
+    function drawField(scroll) {
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, width, height);
+      drawPlane(1.15, scroll, "orange");
+      drawPlane(-0.78, scroll * 0.92, "red");
+      drawWalls(scroll);
+    }
+
+    function holding(cube) {
+      return drag && drag.cube === cube;
+    }
+
+    function stepThrows(dt) {
+      for (const cube of cubes) {
+        if (holding(cube)) continue;
+        cube.ox += cube.vx * dt;
+        cube.oy += cube.vy * dt;
+        const damp = Math.exp(-dt / 0.38);
+        cube.vx *= damp;
+        cube.vy *= damp;
+        const pull = 1 - Math.exp(-dt / 0.9);
+        cube.ox += -cube.ox * pull;
+        cube.oy += -cube.oy * pull;
+        if (Math.hypot(cube.ox, cube.oy) < 0.6 && Math.hypot(cube.vx, cube.vy) < 18) {
+          cube.ox = 0;
+          cube.oy = 0;
+          cube.vx = 0;
+          cube.vy = 0;
+        }
+      }
+    }
+
+    function bounceEdges(bodies) {
+      if (width < 1 || height < 1) return;
+      for (const body of bodies) {
+        const half = Math.min(body.size / 2, width / 2, height / 2);
+        const held = holding(body.cube);
+        if (body.px < half) {
+          body.px = half;
+          if (!held && body.cube.vx < 0) body.cube.vx = -body.cube.vx;
+        } else if (body.px > width - half) {
+          body.px = width - half;
+          if (!held && body.cube.vx > 0) body.cube.vx = -body.cube.vx;
+        }
+        if (body.py < half) {
+          body.py = half;
+          if (!held && body.cube.vy < 0) body.cube.vy = -body.cube.vy;
+        } else if (body.py > height - half) {
+          body.py = height - half;
+          if (!held && body.cube.vy > 0) body.cube.vy = -body.cube.vy;
+        }
+      }
+    }
+
+    function placeCubes() {
+      const bodies = cubes.map((cube) => {
+        const x = cube.x + Math.sin(elapsed * 0.4 + cube.phase) * 0.28;
+        const y = cube.y + Math.cos(elapsed * 0.55 + cube.phase) * 0.14;
+        const z = Math.min(3.3, Math.max(1.7, cube.z + Math.sin(elapsed * 0.25 + cube.phase) * 0.28));
+        const [basePx, basePy] = project(x, y, z);
+        cube.basePx = basePx;
+        cube.basePy = basePy;
+        const size = Math.max(58, Math.min(104, (1.05 / z) * 156));
+        const px = holding(cube) ? drag.px : basePx + cube.ox;
+        const py = holding(cube) ? drag.py : basePy + cube.oy;
+        return { cube, px, py, z, size, r: size * 0.72 };
+      });
+
+      for (let pass = 0; pass < 6; pass++) {
+        for (let i = 0; i < bodies.length; i++) {
+          for (let j = i + 1; j < bodies.length; j++) {
+            const a = bodies[i];
+            const b = bodies[j];
+            let dx = b.px - a.px;
+            let dy = b.py - a.py;
+            let dist = Math.hypot(dx, dy);
+            const minDist = a.r + b.r;
+            if (dist >= minDist) continue;
+            if (dist < 0.001) {
+              dx = 1;
+              dy = 0;
+              dist = 1;
+            }
+            const push = (minDist - dist) * 0.5;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const aHeld = holding(a.cube);
+            const bHeld = holding(b.cube);
+            if (aHeld && !bHeld) {
+              b.px += nx * push * 2;
+              b.py += ny * push * 2;
+            } else if (bHeld && !aHeld) {
+              a.px -= nx * push * 2;
+              a.py -= ny * push * 2;
+            } else if (!aHeld && !bHeld) {
+              a.px -= nx * push;
+              a.py -= ny * push;
+              b.px += nx * push;
+              b.py += ny * push;
+            }
+            if (pass === 0) {
+              const avx = aHeld ? drag.vx : a.cube.vx;
+              const avy = aHeld ? drag.vy : a.cube.vy;
+              const bvx = bHeld ? drag.vx : b.cube.vx;
+              const bvy = bHeld ? drag.vy : b.cube.vy;
+              const closing = (bvx - avx) * nx + (bvy - avy) * ny;
+              if (closing < 0) {
+                if (!aHeld) {
+                  a.cube.vx += closing * nx;
+                  a.cube.vy += closing * ny;
+                }
+                if (!bHeld) {
+                  b.cube.vx -= closing * nx;
+                  b.cube.vy -= closing * ny;
+                }
+              }
+            }
+          }
+        }
+        bounceEdges(bodies);
+      }
+
+      for (const body of bodies) {
+        if (!holding(body.cube)) {
+          body.cube.ox = body.px - body.cube.basePx;
+          body.cube.oy = body.py - body.cube.basePy;
+        }
+        body.cube.el.style.left = body.px + "px";
+        body.cube.el.style.top = body.py + "px";
+        body.cube.el.style.setProperty("--s", body.size + "px");
+        body.cube.el.style.zIndex = holding(body.cube) ? "80" : String(40 - Math.round(body.z * 8));
+        body.cube.spin.style.transform =
+          `rotateX(${Math.sin(elapsed * 0.6 + body.cube.phase) * 22}deg) rotateY(${elapsed * 26 + body.cube.phase * 40}deg)`;
+      }
+    }
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      let instant = 0;
+      let scrolling = false;
+      if (dt > 0) {
+        instant = pendingPixels / dt;
+        scrolling = pendingPixels !== 0;
+        pendingPixels = 0;
+      }
+      const target = Math.max(-8, Math.min(8, instant * 0.0014));
+      const tau = scrolling ? 0.16 : 0.62;
+      boost += (target - boost) * (1 - Math.exp(-dt / tau));
+      if (!scrolling && Math.abs(boost) < 0.001) boost = 0;
+      elapsed += dt * ((motion.matches ? 0 : 1) + boost);
+      if (width !== window.innerWidth || height !== window.innerHeight) resize();
+      drawField(elapsed * 1.15);
+      stepThrows(dt);
+      placeCubes();
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    requestAnimationFrame(frame);
+  </script>
+</body>
 </html>
